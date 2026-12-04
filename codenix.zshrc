@@ -47,7 +47,7 @@ unset _codenix_prepend_paths
 # -------------------------------------------------------------------------
 # Unified Static Cache (with Relocation Guard)
 # -------------------------------------------------------------------------
-_CODENIX_UNIFIED_CACHE="$_CODENIX_CACHE_DIR/codenix-fast-init-v1.zsh"
+_CODENIX_UNIFIED_CACHE="$_CODENIX_CACHE_DIR/codenix-fast-init-v2.zsh"
 _CODENIX_EXPECTED_HEADER="# ROOT: $_CODENIX_ROOT"
 _codenix_need_rebuild=1
 
@@ -79,7 +79,7 @@ if (( _codenix_need_rebuild )); then
                 tail -c +4 "$_CODENIX_OMP_THEME" > "$_CODENIX_OMP_THEME.$$.nobom" && \
                     mv -f "$_CODENIX_OMP_THEME.$$.nobom" "$_CODENIX_OMP_THEME"
             fi
-            _codenix_omp_out="$("$_codenix_omp_bin" init zsh --config "$_CODENIX_OMP_THEME" --print 2>/dev/null || true)"
+            _codenix_omp_out="$("$_codenix_omp_bin" init zsh --config "$_CODENIX_OMP_THEME" --eval 2>/dev/null || "$_codenix_omp_bin" init zsh --config "$_CODENIX_OMP_THEME" 2>/dev/null || true)"
             if [[ -n "$_codenix_omp_out" ]]; then
                 print -r -- 'unset POSH_SESSION_ID'
                 print -r -- "$_codenix_omp_out"
